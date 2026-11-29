@@ -1,31 +1,16 @@
 # Rayhan Calendar
 
-A native Expo Android client for managing the shared calendar behind [rayhan354.dev](https://www.rayhan354.dev/calendar).
+Rayhan Calendar is a native mobile client for managing the scheduling system behind [rayhan354.dev/schedule](https://www.rayhan354.dev/schedule).
 
-## Usage
+The app allows the owner to:
 
-Install dependencies and start the development client:
+- View personal, work, learning, and meeting activities.
+- Add, edit, and delete calendar activities.
+- Mark activities as personal, work and learning, or meetings and interviews.
+- Control whether activities block visitor booking availability.
+- Configure the meeting-request window shown to visitors.
+- Keep the private owner calendar synchronized with the public scheduling page.
 
-```bash
-npm install
-npx expo start --lan
-```
+The public schedule is intended for visitors, recruiters, interviewers, and other people who want to see available time or request a meeting. The mobile app is the owner-management interface for maintaining that schedule.
 
-Open the QR code with Expo Go, or build an Android APK with EAS:
-
-```bash
-npx eas-cli@latest login
-npx eas-cli@latest build --platform android --profile preview
-```
-
-The app connects to the existing HTTPS calendar API. Enter the calendar password only in the app at runtime; no password, token, database credential, or session file is included in this repository.
-
-## Before building
-
-```bash
-npx tsc --noEmit
-npx expo-doctor
-npx expo export --platform android
-```
-
-The Android package is `dev.rayhan354.calendar`. The supplied `354` artwork is used for the icon and splash screen.
+Private calendar authorization remains enforced by the Rayhan Calendar backend. The app does not include the calendar password, database credentials, API keys, or session data in this repository.
