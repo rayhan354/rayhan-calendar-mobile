@@ -50,7 +50,10 @@ function CalendarApp() {
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Unable to load the calendar.';
       if (/unauthorized|login|forbidden|admin access/i.test(message)) setAuthenticated(false);
-      else if (!quiet) Alert.alert('Sync error', message);
+      else {
+        setAuthenticated(current => (current === null ? false : current));
+        if (!quiet) Alert.alert('Sync error', message);
+      }
     } finally {
       if (!quiet) setLoading(false);
     }
